@@ -6,15 +6,15 @@ from huggingface_hub import snapshot_download
 REPO_ID = "openbmb/Ultra-FineWeb"
 REPO_TYPE = "dataset"
 # 只下载 data/ultrafineweb_zh 子目录
-ALLOW_PATTERNS = ["data/*"]
-LOCAL_DIR = "/mnt/models/DATA_INIT/Ultra-FineWeb"  # 下载指定目录
+ALLOW_PATTERNS = ["data/ultrafineweb_zh/*"]
+LOCAL_DIR = "/mnt/models/DATA_INIT/Ultra-FineWeb" # 下载指定目录
 MAX_RETRIES = 999       # 近乎无限次重试
 DELAY_SECONDS = 5       # 每次崩溃后等待 5 秒再重试
 
 os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 # 开启高速下载插件（需先 pip install hf_transfer）
 os.environ["HF_HUB_ENABLE_HF_TRANSFER"] = "1"
-
+HF_TOKEN = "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"
 def download_with_retry():
     retry_count = 0
     while retry_count < MAX_RETRIES:
@@ -30,6 +30,7 @@ def download_with_retry():
                 resume_download=True,            # 核心：开启断点续传
                 max_workers=8,                   # 并发线程数
                 allow_patterns=ALLOW_PATTERNS,   # 只下载指定子目录
+                token=HF_TOKEN
             )
 
             print("\n✅ 下载成功完成！")
