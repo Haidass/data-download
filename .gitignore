@@ -1,0 +1,24 @@
+# 下载的数据文件
+outputs/
+wikihow_data/
+*.jsonl
+*.json
+*.parquet
+*.bin
+*.arrow
+
+# 日志
+*.log
+
+# 站点地图等大数据文件
+*.xml
+*.csv
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 临时文件
+*.tmp
+*.bak
