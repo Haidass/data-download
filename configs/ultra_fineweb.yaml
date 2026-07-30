@@ -1,0 +1,49 @@
+# Ultra-FineWeb 中文+英文数据集下载
+# 数据源: openbmb/Ultra-FineWeb (HF Hub)
+# 包含: ultrafineweb_zh (303GB) + ultrafineweb_en (2.5TB)
+# 用法: python run.py configs/ultra_fineweb.yaml
+
+datasets:
+  ultrafineweb-zh:
+    repo_id: "openbmb/Ultra-FineWeb"
+    repo_type: dataset
+    revision: main
+    patterns: ["data/ultrafineweb_zh/*"]    # 只下载中文部分
+
+  ultrafineweb-en:
+    repo_id: "openbmb/Ultra-FineWeb"
+    repo_type: dataset
+    revision: main
+    patterns: ["data/ultrafineweb_en/*"]    # 只下载英文部分
+
+output:
+  base_dir: "/mnt/models/DATA_INIT"
+  subdir:
+    ultrafineweb-zh: "Ultra-FineWeb/zh"
+    ultrafineweb-en: "Ultra-FineWeb/en"
+
+download:
+  endpoint: "https://hf-mirror.com"     # HF镜像站
+  hf_transfer: true                      # 开启高速下载(需 pip install hf_transfer)
+  max_workers: 8                         # 每节点并发下载线程数
+  max_retries: 999                       # 失败重试次数
+  retry_delay: 5                         # 重试间隔(秒)
+  resume: true                           # 断点续传
+  token: ""                              # HF Token(留空则读HF_TOKEN环境变量)
+
+scan:
+  wait_confirm: true                     # 扫描后等待确认再下载
+
+# 运行环境(Docker容器,固定不用改)
+runtime:
+  docker: verl                           # Docker容器名
+  log_dir: "/mnt/data1/logs/download"    # 日志目录(各节点本地)
+
+# 节点: 留空则交互式选择; 填写则直接使用
+nodes: []
+  # - host: "110.129.0.16"
+  #   user: root
+  #   alias: "gpu-server-02"
+  # - host: "110.129.0.7"
+  #   user: root
+  #   alias: "gpu-server-06"

@@ -5,8 +5,8 @@ from huggingface_hub import snapshot_download
 # --- 配置区 ---
 REPO_ID = "openbmb/Ultra-FineWeb-L3"
 REPO_TYPE = "dataset"
-# 只下载 data/ultrafineweb_zh 子目录
-ALLOW_PATTERNS = ["data/ultrafineweb_zh_l3/*"]
+# 只下载 data/ultrafineweb_en_l3 子目录
+ALLOW_PATTERNS = ["data/ultrafineweb_en_l3/*"]
 LOCAL_DIR = "/mnt/models/DATA_INIT/Ultra-FineWeb-L3"  # 下载指定目录
 MAX_RETRIES = 999       # 近乎无限次重试
 DELAY_SECONDS = 5       # 每次崩溃后等待 5 秒再重试

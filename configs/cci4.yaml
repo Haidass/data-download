@@ -1,0 +1,34 @@
+# StarCoderData 代码数据集下载
+# 数据源: bigcode/starcoderdata (HF Hub)
+# 包含92个语言子目录(python, java, javascript, typescript, ...), 共863个parquet, 290GB
+# 用法: python run.py configs/starcoderdata.yaml
+
+datasets:
+  cci4_extra:
+    repo_id: "BAAI/CCI4.0-M2-Base-v1"
+    repo_type: dataset
+    revision: main
+    patterns: ["zh_cc-medidum-loss0","zh_cc-medidum-loss1","zh_cc-medidum-loss2"]
+
+
+output:
+  base_dir: "/mnt/models/DATA_INIT"
+  subdir:
+    cci4_extra: "CCI4_zh_cc"
+
+download:
+  endpoint: "https://hf-mirror.com"
+  hf_transfer: false
+  max_workers: 4                         # 镜像站推荐4-8线程
+  max_retries: 999
+  retry_delay: 10
+  resume: true
+  token: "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"                             
+
+scan:
+  wait_confirm: true
+
+nodes: []
+  # - host: "110.129.0.16"
+  #   user: root
+  #   alias: "gpu-server-02"

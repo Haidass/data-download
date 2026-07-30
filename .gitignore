@@ -7,6 +7,11 @@ wikihow_data/
 *.bin
 *.arrow
 
+# 框架生成的文件
+.download_logs/
+scan_result_*.json
+download_manifest.json
+
 # 日志
 *.log
 

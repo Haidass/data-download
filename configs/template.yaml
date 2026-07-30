@@ -1,0 +1,60 @@
+# 配置模板 — 复制此文件修改即可
+# 用法:
+#   cp configs/template.yaml configs/my_download.yaml
+#   vim configs/my_download.yaml
+#   python run.py configs/my_download.yaml
+
+# ==================== 数据集定义 ====================
+datasets:
+  my-dataset:                              # 数据集名称(自定义)
+    repo_id: "org/dataset-name"            # HuggingFace 仓库ID
+    repo_type: dataset                     # dataset(默认) 或 model
+    revision: main                         # 分支/tag/commit
+    patterns: []                           # 下载哪些文件(空=全部, 支持 glob)
+    # patterns: ["data/zh/*", "data/en/*"] # 只下载指定子目录
+    exclude: []                            # 排除哪些文件(支持 glob)
+    # exclude: ["*.md", "*.json"]
+
+# 可以定义多个数据集,框架会分别扫描和分配
+  another-dataset:
+    repo_id: "org/another-dataset"
+    repo_type: dataset
+    patterns: []
+
+# ==================== 输出路径 ====================
+output:
+  base_dir: "/mnt/models/DATA_INIT"        # 下载根目录
+  subdir:                                  # 每个数据集的子目录(在base_dir下)
+    my-dataset: "my-dataset-output"
+    another-dataset: "another-output"
+
+# ==================== 下载配置 ====================
+download:
+  endpoint: "https://hf-mirror.com"        # HF端点(镜像站)
+  hf_transfer: true                        # 高速下载(需 pip install hf_transfer)
+  max_workers: 8                           # 每节点并发线程数
+  max_retries: 999                         # 失败重试次数
+  retry_delay: 5                           # 重试间隔(秒)
+  resume: true                             # 断点续传
+  token: ""                                # HF Token(空=读环境变量HF_TOKEN)
+
+# ==================== 扫描配置 ====================
+scan:
+  wait_confirm: true                   # 扫描后等待用户确认再下载
+
+# ==================== 运行环境 ====================
+# Docker容器(固定,一般不用改) — 下载在verl容器的ms环境内执行
+runtime:
+  docker: verl                           # Docker容器名
+  log_dir: "/mnt/data1/logs/download"    # 日志目录(各节点本地)
+
+# ==================== 节点 ====================
+# 留空(nodes: [])则运行时交互选择
+# 填写则直接使用指定节点
+nodes: []
+  # - host: "110.129.0.16"
+  #   user: root
+  #   alias: "gpu-server-02"
+  # - host: "110.129.0.7"
+  #   user: root
+  #   alias: "gpu-server-06"

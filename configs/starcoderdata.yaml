@@ -1,0 +1,44 @@
+# StarCoderData 代码数据集下载
+# 数据源: bigcode/starcoderdata (HF Hub)
+# 包含92个语言子目录(python, java, javascript, typescript, ...), 共863个parquet, 290GB
+# 用法: python run.py configs/starcoderdata.yaml
+
+datasets:
+  starcoderdata:
+    repo_id: "bigcode/starcoderdata"
+    repo_type: dataset
+    revision: main
+    # patterns为空=下载全部92个语言目录
+    # 如只需部分语言,可指定:
+    # patterns: ["python/*", "java/*", "javascript/*", "typescript/*"]
+    patterns: []
+    # 排除不需要的语言:
+    # exclude: ["ada/*", "cobol/*"]
+
+output:
+  base_dir: "/mnt/models/DATA_INIT"
+  subdir:
+    starcoderdata: "starcoderdata"
+
+download:
+  endpoint: "https://hf-mirror.com"
+  # starcoderdata在国内镜像站下载时建议关闭hf_transfer(容易被限流)
+  hf_transfer: false
+  max_workers: 4                         # 镜像站推荐4-8线程
+  max_retries: 999
+  retry_delay: 10
+  resume: true
+  token: ""                              # starcoderdata需要同意协议,需填token
+
+scan:
+  wait_confirm: true
+
+# 运行环境(Docker容器,固定不用改)
+runtime:
+  docker: verl
+  log_dir: "/mnt/data1/logs/download"
+
+nodes: []
+  # - host: "110.129.0.16"
+  #   user: root
+  #   alias: "gpu-server-02"

@@ -1,0 +1,58 @@
+# 多数据集混合下载示例
+# 下载多个不同来源的数据集到统一目录
+# 用法: python run.py configs/multi_mix.yaml
+
+datasets:
+  fineweb-edu:
+    repo_id: "HuggingFaceFW/fineweb-edu"
+    repo_type: dataset
+    revision: main
+    patterns: ["sample/10BT/*"]           # 只下载10BT样本
+
+  cci4-zh-cc:
+    repo_id: "BAAI/CCI4.0-M2-Extra-v1"
+    repo_type: dataset
+    revision: main
+    patterns: []                          # 空=下载全部
+
+  dclm-edu:
+    repo_id: "HuggingFaceTB/dclm-edu"
+    repo_type: dataset
+    revision: main
+    patterns: []                          # 空=下载全部
+
+output:
+  base_dir: "/mnt/models/DATA_INIT"
+  subdir:
+    fineweb-edu: "fineweb-edu"
+    cci4-zh-cc: "CCI4_zh_cc_extra"
+    dclm-edu: "dclm-edu"
+
+download:
+  endpoint: "https://hf-mirror.com"
+  hf_transfer: true
+  max_workers: 8
+  max_retries: 999
+  retry_delay: 5
+  resume: true
+  token: ""
+
+scan:
+  wait_confirm: true
+
+# 运行环境(Docker容器,固定不用改)
+runtime:
+  docker: verl
+  log_dir: "/mnt/data1/logs/download"
+
+# 直接指定节点(跳过交互选择)
+nodes:
+  - host: "110.129.0.16"
+    user: root
+    alias: "gpu-server-02"
+  - host: "110.129.0.7"
+    user: root
+    alias: "gpu-server-06"
+  - host: "110.129.0.5"
+    user: root
+    alias: "gpu-server-05"
