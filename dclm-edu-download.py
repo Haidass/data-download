@@ -5,7 +5,7 @@ from huggingface_hub import snapshot_download
 # --- 配置区 ---
 REPO_ID = "HuggingFaceTB/dclm-edu"
 REPO_TYPE = "dataset"
-LOCAL_DIR = "/mnt/models/DATA_INIT/dclm-edu"  # 下载指定目录
+LOCAL_DIR = "/mnt/data1/dclm-edu"  # 下载指定目录
 MAX_RETRIES = 999  # 近乎无限次重试
 DELAY_SECONDS = 5     # 每次崩溃后等待 5 秒再重试
 
